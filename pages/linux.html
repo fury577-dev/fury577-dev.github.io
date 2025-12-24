@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Linux</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<style>
+/* ========================= */
+/* 🔥 TRANSPARENCY FIX */
+/* ========================= */
+html, body {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto !important;
+}
+
+/* ========================= */
+/* PAGE SCROLLBAR (BLUE) */
+/* ========================= */
+/* Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(90,160,255,0.55) transparent;
+}
+
+/* Chrome / Edge / Safari */
+html::-webkit-scrollbar {
+    width: 7px;
+}
+
+html::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        rgba(120,180,255,0.7),
+        rgba(80,140,255,0.7)
+    );
+    border-radius: 12px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        rgba(150,200,255,0.9),
+        rgba(100,160,255,0.9)
+    );
+}
+
+/* ========================= */
+/* LINUX PAGE LAYOUT */
+/* ========================= */
+.linux-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px 160px;
+    box-sizing: border-box;
+}
+
+/* Title */
+.linux-title {
+    text-align: center;
+    font-size: 2.6em;
+    color: #7ec8ff;
+    margin-bottom: 40px;
+}
+
+/* ========================= */
+/* TERMINAL */
+/* ========================= */
+.terminal {
+    background: rgba(5, 15, 30, 0.85);
+    border: 1px solid #2a5cff;
+    border-radius: 10px;
+    padding: 20px;
+    font-family: "Courier New", monospace;
+    color: #9fd3ff;
+    box-shadow: 0 0 30px rgba(60,120,255,0.3);
+}
+
+.terminal-header {
+    color: #6fa8ff;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+/* ========================= */
+/* TERMINAL SCROLLBAR */
+/* ========================= */
+.terminal-content {
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    line-height: 1.6;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100,170,255,0.45) transparent;
+}
+
+.terminal-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+    background: rgba(100,170,255,0.45);
+    border-radius: 10px;
+}
+
+.terminal-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(140,200,255,0.75);
+}
+
+/* Prompt */
+.prompt {
+    color: #7cffb2;
+}
+
+/* Input line */
+.input-line {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Hide real input */
+.input-line input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: transparent;
+    caret-color: transparent;
+    font-family: inherit;
+    font-size: 1em;
+    width: 1px;
+}
+
+/* Fake cursor */
+#fakeCursor::after {
+    content: "█";
+    color: #9fd3ff;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Philosophy text */
+.linux-text {
+    margin-top: 60px;
+    text-align: center;
+    line-height: 1.8;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="linux-page">
+
+<h1 class="linux-title fade">Linux</h1>
+
+<div class="terminal fade">
+    <div class="terminal-header">
+        azeem@night-sky:~$
+    </div>
+
+    <div class="terminal-content" id="terminalContent">
+        <pre id="terminalText"></pre>
+
+        <div class="input-line">
+            <span class="prompt">azeem@night-sky:~$</span>
+            <span id="fakeCursor"></span>
+            <input type="text" id="commandInput" autocomplete="off">
+        </div>
+    </div>
+</div>
+
+<div class="linux-text fade">
+<p>I love Linux because it listens.</p>
+
+<p>
+It doesn’t try to impress you.<br>
+It gives you control, responsibility,<br>
+and the freedom to understand how things truly work.
+</p>
+
+<p>
+Linux feels less like an OS —<br>
+and more like a philosophy.
+</p>
+</div>
+
+</div>
+
+<script>
+/* Fade-in animation */
+document.querySelectorAll(".fade").forEach(el =>
+    el.classList.add("visible")
+);
+</script>
+
+<script src="../linux.js"></script>
+
+<script>
+/* Mouse → parent star trail */
+document.addEventListener("mousemove", e => {
+    window.parent.postMessage({
+        type: "mouse",
+        x: e.clientX,
+        y: e.clientY
+    }, "*");
+});
+</script>
+
+</body>
+</html>

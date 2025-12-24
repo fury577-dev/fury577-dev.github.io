@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Me</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.about-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 3em;
+    color: #7ec8ff;
+    margin-bottom: 40px;
+}
+
+.about-text {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.links {
+    margin: 40px 0;
+}
+
+.links a {
+    margin: 0 15px;
+    color: #9fd3ff;
+    text-decoration: none;
+    border-bottom: 1px dotted #9fd3ff;
+}
+
+.links a:hover {
+    opacity: 0.8;
+}
+
+/* Mini-game */
+.game {
+    margin-top: 80px;
+}
+
+.thought {
+    display: inline-block;
+    margin: 15px;
+    padding: 10px 18px;
+    border: 1px solid #2a5cff;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #9fd3ff;
+    transition: all 0.3s ease;
+}
+
+.thought:hover {
+    background: rgba(40,90,255,0.15);
+}
+
+#reveal {
+    margin-top: 30px;
+    font-style: italic;
+    opacity: 0.85;
+    min-height: 40px;
+}
+
+.back-home {
+    margin-top: 80px;
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<div class="about-page">
+
+<h1 class="about-title fade">About Me</h1>
+
+<div class="about-text fade">
+<p>
+I am <b>Azeem Akhtar</b>, a computer science student drawn to the quiet
+intersection of logic, art, and meaning.
+</p>
+
+<p>
+I enjoy understanding how systems work — not just computers,
+but minds, stories, and ideas.
+Linux taught me control.
+Anime taught me stillness.
+Psychology taught me depth.
+Philosophy taught me humility.
+</p>
+
+<p>
+I am interested in building things that feel thoughtful,
+calm, and intentional — whether that’s code, design, or ideas.
+</p>
+</div>
+
+<div class="links fade">
+<a href="https://github.com/fury577-dev" target="_blank">GitHub</a>
+<a href="https://youtube.com/@gamingstationproz" target="_blank">YouTube</a>
+</div>
+
+<!-- Mini Game -->
+<div class="game fade">
+<p>Click a thought.</p>
+
+<div class="thought" data-msg="I like Linux because it gives responsibility, not comfort.">
+Linux</div>
+
+<div class="thought" data-msg="Anime helps me appreciate silence and subtle emotion.">
+Anime</div>
+
+<div class="thought" data-msg="Psychology reminds me that most actions are unconscious.">
+Psychology</div>
+
+<div class="thought" data-msg="Philosophy keeps my ego in check.">
+Philosophy</div>
+
+<div id="reveal"></div>
+</div>
+
+<div class="back-home fade">
+<a href="index.html">← Back Home</a>
+</div>
+
+</div>
+
+<script src="stars.js"></script>
+<script src="about.js"></script>
+</body>
+</html>

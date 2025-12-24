@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Azeem Akhtar</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Star background -->
+<canvas id="stars"></canvas>
+
+<!-- ========================= -->
+<!-- SHELL NAVIGATION -->
+<!-- ========================= -->
+<nav class="shell-nav">
+  <a href="#" onclick="loadPage('home')">Home</a>
+  <a href="#" onclick="loadPage('about')">About</a>
+  <a href="#" onclick="loadPage('linux')">Linux</a>
+  <a href="#" onclick="loadPage('anime')">Anime</a>
+  <a href="#" onclick="loadPage('psychology')">Psychology</a>
+  <a href="#" onclick="loadPage('philosophy')">Philosophy</a>
+</nav>
+
+<!-- ========================= -->
+<!-- CONTENT FRAME -->
+<!-- ========================= -->
+<iframe
+    id="contentFrame"
+    src="pages/home.html"
+    loading="lazy"
+></iframe>
+
+<!-- ========================= -->
+<!-- MUSIC PLAYER -->
+<!-- ========================= -->
+<iframe
+    class="music-frame"
+    src="player.html"
+    loading="eager"
+    allow="autoplay"
+></iframe>
+
+<!-- ========================= -->
+<!-- SCRIPTS -->
+<!-- ========================= -->
+<script src="stars.js"></script>
+
+<script>
+function loadPage(page) {
+    document.getElementById("contentFrame").src =
+        "pages/" + page + ".html";
+}
+</script>
+
+<script>
+/* ========================= */
+/* MOUSE STAR SYSTEM (FIXED) */
+/* ========================= */
+
+const iframe = document.getElementById("contentFrame");
+let lastStarTime = 0;
+
+function spawnStar(x, y) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    star.style.left = x + "px";
+    star.style.top = y + "px";
+
+    star.style.transform =
+        `translate(${Math.random()*6 - 3}px, ${Math.random()*6 - 3}px)`;
+
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 800);
+}
+
+/* Receive mouse coords from iframe */
+window.addEventListener("message", e => {
+    if (!e.data || e.data.type !== "mouse") return;
+
+    const now = Date.now();
+    if (now - lastStarTime < 20) return;
+    lastStarTime = now;
+
+    const rect = iframe.getBoundingClientRect();
+
+    const globalX = rect.left + e.data.x;
+    const globalY = rect.top + e.data.y;
+
+    /* prevent stars above iframe */
+    if (globalY < rect.top) return;
+
+    spawnStar(globalX, globalY);
+});
+</script>
+<script>
+const iframe = document.getElementById("contentFrame");
+let lastStar = 0;
+
+function spawnStar(x, y) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = x + "px";
+    star.style.top = y + "px";
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 800);
+}
+
+window.addEventListener("message", e => {
+    if (!e.data || e.data.type !== "mouse") return;
+
+    const now = Date.now();
+    if (now - lastStar < 16) return; // throttle
+    lastStar = now;
+
+    const rect = iframe.getBoundingClientRect();
+
+    const globalX = rect.left + e.data.x;
+    const globalY = rect.top + e.data.y;
+
+    spawnStar(globalX, globalY);
+});
+</script>
+
+</body>
+</html>

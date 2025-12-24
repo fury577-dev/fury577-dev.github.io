@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<style>
+/* ========================= */
+/* TRANSPARENCY FIX */
+/* ========================= */
+html, body {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================= */
+/* HOME LAYOUT */
+/* ========================= */
+.home-wrapper {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 200px;
+    box-sizing: border-box;
+}
+
+.home-content {
+    text-align: center;
+    max-width: 700px;
+}
+
+.home-content h1 {
+    font-size: 3.2em;
+    margin-bottom: 10px;
+}
+
+.home-content .subtitle {
+    margin-bottom: 30px;
+}
+
+.home-gif {
+    width: 260px;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(120,180,255,0.35);
+    margin: 25px 0;
+}
+
+.poetry {
+    font-style: italic;
+    opacity: 0.9;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="home-wrapper fade">
+    <div class="home-content">
+
+        <h1>✦ Azeem Akhtar ✦</h1>
+        <p class="subtitle">Code • Anime • Art • Thought</p>
+
+        <img src="../gifs/anime.gif" class="home-gif" alt="anime ambience">
+
+        <div class="poetry">
+            <p>
+                “Some souls wander not to escape the world,<br>
+                but to understand it deeply.”
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* Fade-in animation */
+document.querySelectorAll(".fade").forEach(el =>
+    el.classList.add("visible")
+);
+</script>
+
+<script>
+/* Mouse → parent stars */
+document.addEventListener("mousemove", e => {
+    window.parent.postMessage({
+        type: "mouse",
+        x: e.clientX,
+        y: e.clientY
+    }, "*");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Psychology</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<style>
+/* ========================= */
+/* 🔥 TRANSPARENCY FIX */
+/* ========================= */
+html, body {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto !important;
+}
+
+/* ========================= */
+/* PAGE */
+/* ========================= */
+.psychology-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px 200px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.psychology-title {
+    font-size: 2.8em;
+    color: #9fd3ff;
+    margin-bottom: 40px;
+}
+
+.section {
+    max-width: 720px;
+    margin: 60px auto;
+    line-height: 1.9;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: #2a5cff;
+    margin: 70px auto;
+    opacity: 0.6;
+}
+
+/* ========================= */
+/* BOOK LIST */
+/* ========================= */
+.books {
+    text-align: left;
+    max-width: 700px;
+    margin: auto;
+    font-size: 1.05em;
+    line-height: 1.8;
+}
+
+.books li {
+    margin-bottom: 14px;
+}
+
+/* ========================= */
+/* MEME */
+/* ========================= */
+.meme {
+    margin: 60px auto;
+    max-width: 520px;
+}
+
+.meme img {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(120,180,255,0.35);
+}
+
+/* ========================= */
+/* SNAKE GAME */
+/* ========================= */
+.game {
+    margin-top: 100px;
+}
+
+.game-title {
+    font-size: 1.4em;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+canvas#snake {
+    background: rgba(5, 15, 30, 0.9);
+    border: 1px solid #2a5cff;
+    border-radius: 12px;
+    display: block;
+    margin: 25px auto;
+}
+
+.game-note {
+    font-size: 0.85em;
+    opacity: 0.65;
+}
+
+#restartBtn {
+    margin-top: 15px;
+    padding: 8px 22px;
+    font-family: "Courier New", monospace;
+    font-size: 0.9em;
+    color: #9fd3ff;
+    background: transparent;
+    border: 1px solid #2a5cff;
+    border-radius: 20px;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: all 0.3s ease;
+}
+
+#restartBtn:hover {
+    opacity: 1;
+    background: rgba(40,90,255,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<div class="psychology-page">
+
+<h1 class="psychology-title fade">Psychology</h1>
+
+<div class="section fade">
+<p>
+Psychology is not about fixing people.  
+It is about understanding why we repeat what hurts us.
+</p>
+
+<p>
+The mind does not break —  
+it adapts, often in ways we do not notice.
+</p>
+</div>
+
+<div class="divider fade"></div>
+
+<div class="section fade">
+<p><b>Books that shaped how I see the mind:</b></p>
+
+<ul class="books">
+<li><i>Psychological Types</i> — C.G. Jung</li>
+<li><i>Man and His Symbols</i> — C.G. Jung</li>
+<li><i>Gifts Differing</i> — Isabel Briggs Myers</li>
+<li><i>Personality Hacker</i> — Antonia Dodge & Joel Mark Witt</li>
+<li><i>The Wisdom of the Enneagram</i> — Don Riso & Russ Hudson</li>
+</ul>
+</div>
+
+<div class="divider fade"></div>
+
+<div class="section fade">
+<p>
+Understanding personality does not free you.  
+Awareness simply removes excuses.
+</p>
+</div>
+
+<div class="meme fade">
+<img src="../images/psychology-meme.jpeg" alt="Psychology meme">
+</div>
+
+<div class="divider fade"></div>
+
+<div class="game fade">
+<div class="game-title">Snake of Desire</div>
+<p class="game-note">
+W A S D to move · Growth becomes danger
+</p>
+
+<canvas id="snake" width="360" height="360"></canvas>
+<button id="restartBtn">Restart</button>
+</div>
+
+</div>
+
+<script>
+/* Fade in */
+document.querySelectorAll(".fade").forEach(el =>
+    el.classList.add("visible")
+);
+
+/* ========================= */
+/* SNAKE GAME */
+/* ========================= */
+const canvas = document.getElementById("snake");
+const ctx = canvas.getContext("2d");
+
+const grid = 18;
+const size = 20;
+let snake, dir, food, alive;
+
+function resetGame() {
+    snake = [{x: 9, y: 9}];
+    dir = {x: 1, y: 0};
+    food = spawnFood();
+    alive = true;
+}
+
+function spawnFood() {
+    return {
+        x: Math.floor(Math.random() * size),
+        y: Math.floor(Math.random() * size)
+    };
+}
+
+resetGame();
+
+document.addEventListener("keydown", e => {
+    if (e.key === "w" && dir.y === 0) dir = {x:0,y:-1};
+    if (e.key === "s" && dir.y === 0) dir = {x:0,y:1};
+    if (e.key === "a" && dir.x === 0) dir = {x:-1,y:0};
+    if (e.key === "d" && dir.x === 0) dir = {x:1,y:0};
+});
+
+document.getElementById("restartBtn").onclick = resetGame;
+
+setInterval(() => {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    if (!alive) {
+        ctx.fillStyle = "#ff7c7c";
+        ctx.fillText("Consumed by itself.", 95, 190);
+        return;
+    }
+
+    const head = {
+        x: snake[0].x + dir.x,
+        y: snake[0].y + dir.y
+    };
+
+    if (
+        head.x < 0 || head.y < 0 ||
+        head.x >= size || head.y >= size ||
+        snake.some(s => s.x === head.x && s.y === head.y)
+    ) {
+        alive = false;
+        return;
+    }
+
+    snake.unshift(head);
+
+    if (head.x === food.x && head.y === food.y) {
+        food = spawnFood();
+    } else {
+        snake.pop();
+    }
+
+    ctx.fillStyle = "#ff7c7c";
+    ctx.fillRect(food.x * grid, food.y * grid, grid, grid);
+
+    ctx.fillStyle = "#9fd3ff";
+    snake.forEach(s =>
+        ctx.fillRect(s.x * grid, s.y * grid, grid-1, grid-1)
+    );
+}, 120);
+</script>
+
+<script>
+/* Mouse → parent star trail */
+document.addEventListener("mousemove", e => {
+    window.parent.postMessage({
+        type: "mouse",
+        x: e.clientX,
+        y: e.clientY
+    }, "*");
+});
+</script>
+
+</body>
+</html>

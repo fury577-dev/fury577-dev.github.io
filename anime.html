@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anime</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.anime-page {
+    max-width: 1000px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.anime-title {
+    font-size: 2.8em;
+    color: #a6d8ff;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.anime-text {
+    font-size: 1.1em;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+    opacity: 0.9;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin: 60px 0;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(120,180,255,0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 35px rgba(120,180,255,0.6);
+}
+
+.mal-link {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.mal-link a {
+    color: #9fd3ff;
+    font-size: 1.1em;
+    text-decoration: none;
+    border-bottom: 1px dotted #9fd3ff;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 60px;
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<div class="anime-page">
+
+<h1 class="anime-title fade">Anime</h1>
+
+<div class="anime-text fade">
+<p>Anime feels like a quiet conversation with the soul.</p>
+
+<p>
+I love anime not just for its stories,
+but for the still moments —
+rainy nights, silent train rides,
+eyes that say more than dialogue ever could.
+</p>
+
+<p>
+It blends art, philosophy, emotion,
+and imagination in a way nothing else does.
+</p>
+</div>
+
+<div class="gallery fade">
+    <img src="gifs/anime1.gif">
+    <img src="gifs/anime2.gif">
+    <img src="gifs/anime3.gif">
+    <img src="gifs/anime4.gif">
+</div>
+
+<div class="mal-link fade">
+    <p>
+        → <a href="https://myanimelist.net/profile/Fury577" target="_blank">
+        MyAnimeList Profile
+        </a>
+    </p>
+</div>
+
+<div class="back-home fade">
+    <a href="index.html">← Back Home</a>
+</div>
+
+</div>
+<iframe
+  src="player.html"
+  style="
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 200px;
+    height: 60px;
+    border: none;
+    z-index: 9999;
+  ">
+</iframe>
+
+
+<script src="stars.js"></script>
+<script src="anime.js"></script>
+</body>
+</html>

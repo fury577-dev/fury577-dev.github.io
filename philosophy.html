@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Philosophy</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.philo-page {
+    max-width: 1000px;
+    margin: auto;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.philo-title {
+    font-size: 3.4em;
+    color: #7ec8ff;
+    margin-bottom: 60px;
+}
+
+.philo-text {
+    max-width: 760px;
+    margin: auto;
+    line-height: 2;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Philosopher gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    margin: 90px 0;
+}
+
+.philosopher {
+    opacity: 0.85;
+}
+
+.philosopher img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(120,180,255,0.25);
+}
+
+.philosopher p {
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* Quote Game */
+.game {
+    margin-top:џ0px;
+    padding-top: 60px;
+    border-top: 1px dashed #2a5cff;
+}
+
+.quote {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.option {
+    border: 1px solid #2a5cff;
+    padding: 12px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #9fd3ff;
+    transition: all 0.3s ease;
+}
+
+.option:hover {
+    background: rgba(40,90,255,0.15);
+}
+
+#feedback {
+    margin-top: 30px;
+    min-height: 40px;
+    opacity: 0.85;
+}
+
+/* Meme section */
+.memes {
+    margin-top: 100px;
+}
+
+.memes img {
+    width: 260px;
+    border-radius: 12px;
+    margin: 15px;
+    box-shadow: 0 0 20px rgba(120,180,255,0.25);
+}
+
+.back-home {
+    margin-top: 120px;
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<div class="philo-page">
+
+<h1 class="philo-title fade">Philosophy</h1>
+
+<div class="philo-text fade">
+<p>
+Philosophy is not about having answers —
+it is about learning how to question without fear.
+</p>
+
+<p>
+It teaches humility, sharpens perception,
+and reminds us how little we truly know.
+</p>
+</div>
+
+<!-- Philosophers -->
+<div class="gallery fade">
+<div class="philosopher">
+<img src="philosophers/socrates.jpg">
+<p>Socrates</p>
+</div>
+
+<div class="philosopher">
+<img src="philosophers/nietzsche.jpg">
+<p>Nietzsche</p>
+</div>
+
+<div class="philosopher">
+<img src="philosophers/kant.jpg">
+<p>Kant</p>
+</div>
+
+<div class="philosopher">
+<img src="philosophers/jung.jpg">
+<p>C. G. Jung</p>
+</div>
+</div>
+
+<!-- Mini Game -->
+<div class="game fade">
+<p>Who said this?</p>
+
+<div class="quote" id="quote"></div>
+
+<div class="options">
+<div class="option" onclick="guess('Socrates')">Socrates</div>
+<div class="option" onclick="guess('Nietzsche')">Nietzsche</div>
+<div class="option" onclick="guess('Kant')">Kant</div>
+<div class="option" onclick="guess('Jung')">Jung</div>
+</div>
+
+<div id="feedback"></div>
+</div>
+
+<!-- Memes -->
+<div class="memes fade">
+<p>Because even philosophy needs humor.</p>
+<img src="memes/philo1.jpg">
+<img src="memes/philo2.jpg">
+</div>
+
+<div class="back-home fade">
+<a href="index.html">← Back Home</a>
+</div>
+
+</div>
+
+<script src="stars.js"></script>
+<script src="philosophy.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Linux</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Linux page specific styles */
+/* Keep terminal scrollable */
+.terminal-content {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* Input line layout */
+.input-line {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Hide real input */
+.input-line input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: transparent;      /* hide text */
+    caret-color: transparent;/* hide real cursor */
+    font-family: inherit;
+    font-size: 1em;
+    width: 1px;              /* tiny but focusable */
+}
+
+/* Fake blinking cursor */
+#fakeCursor::after {
+    content: "█";
+    color: #9fd3ff;
+    animation: blink 1s infinite;
+}
+
+
+.linux-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 70px 20px;
+}
+
+.linux-title {
+    text-align: center;
+    font-size: 2.6em;
+    color: #7ec8ff;
+    margin-bottom: 40px;
+}
+
+/* Terminal box */
+.terminal {
+    background: rgba(5, 15, 30, 0.85);
+    border: 1px solid #2a5cff;
+    border-radius: 10px;
+    padding: 20px;
+    font-family: "Courier New", monospace;
+    color: #9fd3ff;
+    box-shadow: 0 0 30px rgba(60,120,255,0.3);
+}
+
+.terminal-header {
+    color: #6fa8ff;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.terminal-content {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.prompt {
+    color: #7cffb2;
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    background: #9fd3ff;
+    margin-left: 4px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.linux-text {
+    margin-top: 50px;
+    text-align: center;
+    line-height: 1.8;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 60px;
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<div class="linux-page">
+
+<h1 class="linux-title fade">Linux</h1>
+
+<div class="terminal fade">
+    <div class="terminal-header">
+        azeem@night-sky:~$
+    </div>
+<div class="terminal-content" id="terminalContent">
+    <pre id="terminalText"></pre>
+
+    <div class="input-line">
+        <span class="prompt">azeem@night-sky:~$</span>
+        <span id="fakeCursor"></span>
+        <input type="text" id="commandInput" autocomplete="off">
+    </div>
+</div>
+
+
+</div>
+
+<div class="linux-text fade">
+<p>
+I love Linux because it listens.
+</p>
+
+<p>
+It doesn’t try to impress you.
+It gives you control, responsibility,
+and the freedom to understand how things truly work.
+</p>
+
+<p>
+Linux feels less like an OS —
+and more like a philosophy.
+</p>
+</div>
+
+<div class="back-home fade">
+    <a href="index.html">← Back Home</a>
+</div>
+
+</div>
+
+<script src="stars.js"></script>
+<script src="linux.js"></script>
+</body>
+</html>

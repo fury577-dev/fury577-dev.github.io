@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Player</title>
+
+<style>
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Courier New", monospace;
+}
+
+/* ========================= */
+/* PLAYER SHELL */
+/* ========================= */
+.player {
+    width: 200px;
+    height: 56px;
+    background: rgba(5, 15, 20, 0.92);
+    border: 1px solid #2aff8a;
+    border-radius: 16px;
+    box-shadow: 0 0 18px rgba(42,255,138,0.25);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+
+    color: #9fffd2;
+    box-sizing: border-box;
+}
+
+/* ========================= */
+/* PLAY BUTTON */
+/* ========================= */
+.play-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #2aff8a;
+    background: rgba(42,255,138,0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.play-btn span {
+    font-size: 13px;
+}
+
+/* ========================= */
+/* TRACK INFO */
+/* ========================= */
+.info {
+    flex: 1;
+    font-size: 0.72em;
+    overflow: hidden;
+}
+
+.title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========================= */
+/* PROGRESS BAR */
+/* ========================= */
+.progress {
+    width: 100%;
+    height: 3px;
+    background: rgba(42,255,138,0.2);
+    border-radius: 10px;
+    margin-top: 4px;
+}
+
+.bar {
+    height: 100%;
+    width: 0%;
+    background: #2aff8a;
+    border-radius: 10px;
+}
+
+/* ========================= */
+/* VOLUME */
+/* ========================= */
+.volume {
+    width: 36px;
+}
+
+.volume input {
+    width: 100%;
+    accent-color: #2aff8a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+    <div class="play-btn" id="playBtn">
+        <span>▶</span>
+    </div>
+
+    <div class="info">
+        <div class="title">Rokudenashi — Albireo</div>
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+    </div>
+
+    <div class="volume">
+        <input
+            id="volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.6"
+        >
+    </div>
+</div>
+
+<audio id="audio" playsinline></audio>
+
+<script>
+const audio   = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const bar     = document.getElementById("bar");
+const volume  = document.getElementById("volume");
+
+/* 🔥 FORCE LOAD AUDIO */
+audio.src =
+    "https://archive.org/download/yue-yong-mi-zhen-zhou-noyue-ming-kari-music-video/yue-yong-mi-zhen-zhou-noyue-ming-kari-music-video.mp3";
+audio.load();
+
+/* Initial volume */
+audio.volume = volume.value;
+
+/* ========================= */
+/* PLAY / PAUSE */
+/* ========================= */
+playBtn.onclick = async () => {
+    try {
+        if (audio.paused) {
+            await audio.play();
+        } else {
+            audio.pause();
+        }
+    } catch (err) {
+        console.error("Audio failed:", err);
+        alert("Audio blocked or failed to load");
+    }
+};
+
+/* ========================= */
+/* UI SYNC */
+/* ========================= */
+audio.onplay  = () => playBtn.innerHTML = "<span>❚❚</span>";
+audio.onpause = () => playBtn.innerHTML = "<span>▶</span>";
+
+/* ========================= */
+/* PROGRESS */
+/* ========================= */
+audio.ontimeupdate = () => {
+    if (!audio.duration) return;
+    bar.style.width =
+        (audio.currentTime / audio.duration) * 100 + "%";
+};
+
+/* ========================= */
+/* VOLUME */
+/* ========================= */
+volume.oninput = () => {
+    audio.volume = volume.value;
+};
+
+/* ========================= */
+/* DEBUG */
+/* ========================= */
+audio.onerror    = e => console.error("Audio error", e);
+audio.oncanplay  = () => console.log("Audio ready");
+</script>
+
+</body>
+</html>

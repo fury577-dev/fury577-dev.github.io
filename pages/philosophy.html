@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Philosophy</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<style>
+/* ========================= */
+/* 🔥 TRANSPARENCY FIX */
+/* ========================= */
+html, body {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto !important;
+}
+
+/* ========================= */
+/* PAGE LAYOUT */
+/* ========================= */
+.philosophy-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px 160px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* ========================= */
+/* TITLE */
+/* ========================= */
+.philo-title {
+    font-size: 2.6em;
+    color: #9fd3ff;
+    margin-bottom: 50px;
+}
+
+/* ========================= */
+/* QUOTES */
+/* ========================= */
+.quote {
+    font-size: 1.15em;
+    line-height: 2;
+    opacity: 0.9;
+    margin: 30px auto;
+    max-width: 720px;
+}
+
+.author {
+    margin-top: 10px;
+    font-size: 0.85em;
+    opacity: 0.6;
+}
+
+/* ========================= */
+/* DIVIDER */
+/* ========================= */
+.divider {
+    width: 60px;
+    height: 1px;
+    background: #2a5cff;
+    margin: 60px auto;
+    opacity: 0.6;
+}
+
+/* ========================= */
+/* MEME */
+/* ========================= */
+.meme {
+    margin: 60px auto;
+}
+
+.meme img {
+    max-width: 420px;
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(60,120,255,0.35);
+}
+
+/* ========================= */
+/* GAME */
+/* ========================= */
+.game {
+    margin-top: 100px;
+}
+
+.game-title {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    color: #9fd3ff;
+}
+
+.game-note {
+    font-size: 0.85em;
+    opacity: 0.65;
+    margin-bottom: 25px;
+}
+
+.thought-box {
+    background: rgba(5,15,30,0.95);
+    border: 1px solid #2a5cff;
+    border-radius: 14px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 0 auto 25px;
+    font-size: 1.05em;
+    line-height: 1.8;
+    box-shadow: 0 0 30px rgba(60,120,255,0.35);
+}
+
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.game-buttons button {
+    padding: 10px 28px;
+    font-family: "Courier New", monospace;
+    font-size: 0.95em;
+    background: transparent;
+    color: #9fd3ff;
+    border: 1px solid #2a5cff;
+    border-radius: 22px;
+    cursor: pointer;
+    opacity: 0.75;
+}
+
+.game-buttons button:hover {
+    opacity: 1;
+    background: rgba(40,90,255,0.15);
+}
+
+/* ========================= */
+/* FADE */
+/* ========================= */
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="philosophy-page">
+
+<h1 class="philo-title fade">Philosophy</h1>
+
+<div class="quote fade">
+“The owl of Minerva spreads its wings only with the falling of the dusk.”
+<div class="author">— Georg Wilhelm Friedrich Hegel</div>
+</div>
+
+<div class="quote fade">
+“He who has a why to live can bear almost any how.”
+<div class="author">— Friedrich Nietzsche</div>
+</div>
+
+<div class="quote fade">
+“Great minds discuss ideas; average minds discuss events; small minds discuss people.”
+<div class="author">— Eleanor Roosevelt</div>
+</div>
+
+<div class="divider fade"></div>
+
+<div class="meme fade">
+    <img src="../images/philosophy-meme.jpg" alt="Philosophy Meme">
+</div>
+
+<div class="divider fade"></div>
+
+<div class="game fade">
+    <div class="game-title">Eternal Return</div>
+    <p class="game-note">
+        This moment will repeat forever.<br>
+        Do you affirm it?
+    </p>
+
+    <div class="thought-box" id="thoughtBox"></div>
+
+    <div class="game-buttons">
+        <button onclick="choose()">Yes</button>
+        <button onclick="choose()">No</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+/* Fade in */
+document.querySelectorAll(".fade").forEach(el =>
+    el.classList.add("visible")
+);
+
+/* ========================= */
+/* ETERNAL RETURN GAME */
+/* ========================= */
+const thoughts = [
+    "You will live this exact life again — every joy, every regret.",
+    "Every mistake you made will return, unchanged.",
+    "Every quiet night, every doubt, every hope — again.",
+    "Nothing new will be added. Nothing removed.",
+    "This moment has already happened infinitely many times.",
+    "Your suffering has meaning only if you say yes to it."
+];
+
+let i = 0;
+const box = document.getElementById("thoughtBox");
+
+function choose() {
+    box.textContent = thoughts[i];
+    i = (i + 1) % thoughts.length;
+}
+
+choose();
+</script>
+
+<script>
+/* Mouse → parent star trail */
+document.addEventListener("mousemove", e => {
+    window.parent.postMessage({
+        type: "mouse",
+        x: e.clientX,
+        y: e.clientY
+    }, "*");
+});
+</script>
+
+</body>
+</html>

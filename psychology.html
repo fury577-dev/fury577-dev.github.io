@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Psychology</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<style>
+/* Enable scrolling inside iframe */
+html, body {
+    overflow-y: auto !important;
+}
+
+/* Page layout */
+.psychology-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px 160px;
+    text-align: center;
+}
+
+/* Title */
+.psychology-title {
+    font-size: 2.8em;
+    color: #9fd3ff;
+    margin-bottom: 40px;
+}
+
+/* Section text */
+.section {
+    max-width: 720px;
+    margin: 60px auto;
+    line-height: 1.9;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Divider */
+.divider {
+    width: 60px;
+    height: 1px;
+    background: #2a5cff;
+    margin: 60px auto;
+    opacity: 0.6;
+}
+
+/* ========================= */
+/* MINI PSYCHOLOGY GAME */
+/* ========================= */
+.game {
+    margin-top: 80px;
+}
+
+.game-title {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    opacity: 0.85;
+}
+
+canvas#focusGame {
+    background: rgba(5, 15, 30, 0.85);
+    border: 1px solid #2a5cff;
+    border-radius: 12px;
+    display: block;
+    margin: 30px auto;
+}
+
+.game-note {
+    font-size: 0.85em;
+    opacity: 0.65;
+}
+
+/* ========================= */
+/* MEME */
+/* ========================= */
+.meme {
+    margin: 80px auto;
+}
+
+.meme img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 0 35px rgba(120,180,255,0.35);
+}
+
+/* ========================= */
+/* BOOKS */
+/* ========================= */
+.books {
+    max-width: 720px;
+    margin: 80px auto;
+    text-align: left;
+}
+
+.book {
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.book-title {
+    color: #9fd3ff;
+    font-weight: bold;
+}
+
+.book-quote {
+    font-size: 0.95em;
+    opacity: 0.8;
+    margin-top: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="psychology-page">
+
+<h1 class="psychology-title fade">Psychology</h1>
+
+<div class="section fade">
+<p>
+Psychology isn’t about fixing people.
+It’s about <i>seeing</i> them.
+</p>
+
+<p>
+Most of what drives us never reaches language.
+It lives in habits, symbols, impulses,
+and patterns we repeat without knowing why.
+</p>
+</div>
+
+<div class="divider fade"></div>
+
+<!-- MINI GAME -->
+<div class="game fade">
+<div class="game-title">Impulse Loop</div>
+<p class="game-note">
+Click only when the thought appears.  
+Too early or too late — the loop resets.
+</p>
+
+<canvas id="focusGame" width="420" height="160"></canvas>
+</div>
+
+<div class="divider fade"></div>
+
+<!-- MEME -->
+<div class="meme fade">
+<img src="../gifs/psychology-meme.gif" alt="Psychology Meme">
+</div>
+
+<div class="divider fade"></div>
+
+<!-- BOOKS -->
+<div class="books fade">
+
+<div class="book">
+<div class="book-title">Psychological Types — C. G. Jung</div>
+<div class="book-quote">
+“Everyone carries a shadow, and the less it is embodied in the individual’s conscious life, the blacker and denser it is.”
+</div>
+</div>
+
+<div class="book">
+<div class="book-title">Man and His Symbols — C. G. Jung</div>
+<div class="book-quote">
+“The unconscious speaks in symbols, not in logic.”
+</div>
+</div>
+
+<div class="book">
+<div class="book-title">Gifts Differing — Isabel Briggs Myers</div>
+<div class="book-quote">
+“Clear understanding of differences removes many sources of misunderstanding.”
+</div>
+</div>
+
+<div class="book">
+<div class="book-title">Personality Hacker</div>
+<div class="book-quote">
+“Personality is not a prison — it’s a map.”
+</div>
+</div>
+
+<div class="book">
+<div class="book-title">The Wisdom of the Enneagram</div>
+<div class="book-quote">
+“Awareness itself is transformative.”
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+/* Fade in */
+document.querySelectorAll(".fade").forEach(el =>
+    el.classList.add("visible")
+);
+
+/* ========================= */
+/* MINI GAME LOGIC */
+/* ========================= */
+const canvas = document.getElementById("focusGame");
+const ctx = canvas.getContext("2d");
+
+let state = "waiting";
+let targetTime = 0;
+
+function resetGame() {
+    state = "waiting";
+    targetTime = Date.now() + 1000 + Math.random() * 3000;
+}
+
+resetGame();
+
+canvas.addEventListener("click", () => {
+    const now = Date.now();
+    if (state === "active" && Math.abs(now - targetTime) < 300) {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "#7cffb2";
+        ctx.fillText("You noticed it.", 150, 90);
+        resetGame();
+    } else {
+        resetGame();
+    }
+});
+
+function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.font = "14px Courier New";
+
+    if (Date.now() > targetTime && state === "waiting") {
+        state = "active";
+    }
+
+    if (state === "active") {
+        ctx.fillStyle = "#ff7c7c";
+        ctx.fillText("THOUGHT", 180, 90);
+    } else {
+        ctx.fillStyle = "#9fd3ff";
+        ctx.fillText("wait…", 190, 90);
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
